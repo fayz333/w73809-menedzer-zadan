@@ -1,0 +1,45 @@
+% *************** Strona tytułowa ***************
+\begin{titlepage}
+\begin{center}
+    \includegraphics[width=13.0cm,keepaspectratio]{logoWSIiZ.png}
+
+    \vspace{12mm}
+    {\Large\textbf{\wydzial}\par}
+
+    \vspace{10mm}
+    {\Large\textbf{\kierunek}\par}
+
+    \if\relax\detokenize\expandafter{\specjalnosc}\relax
+    \else
+        \vspace{4mm}
+        {\large\textbf{\specjalnosc}\par}
+    \fi
+
+    \vspace{26mm}
+    {\large\autor\par}
+    \vspace{4pt}
+    {\large\album\par}
+
+    \vspace{16mm}
+    {\huge\textbf{\textit{\temat}}\par}
+
+    \vspace{14mm}
+    {\normalsize Prowadzący: \prowadzacy\par}
+
+    \vspace{26mm}
+    {\LARGE\textbf{\typpracy}\par}
+
+    \vfill
+    {\large\textbf{\miasto\ \rok}\par}
+\end{center}
+\end{titlepage}
+
+% *************** Strona pusta / miejsce na oświadczenie ***************
+\thispagestyle{empty}
+\mbox{}
+\newpage
+
+% *************** Spis treści ***************
+\tableofcontents
+\thispagestyle{empty}
+\newpage

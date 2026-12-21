@@ -1,0 +1,50 @@
+% **** Szablon raportu projektowego WSIiZ ****
+\documentclass[12pt,twoside,a4paper]{report}
+
+\input{style.tex}
+
+% Definicja danych projektu
+\newcommand{\wydzial}{KOLEGIUM INFORMATYKI STOSOWANEJ}
+\newcommand{\kierunek}{Kierunek: Informatyka}
+\newcommand{\specjalnosc}{} % np. Specjalność: Programowanie (zostaw puste, jeśli jeszcze nie wybrano)
+\newcommand{\autor}{Dmytro Poleshchuk}
+\newcommand{\album}{Nr albumu studenta: 73809}
+\newcommand{\temat}{Menedżer zadań i projektów dla małego zespołu}
+\newcommand{\prowadzacy}{inż. Hubert Michna}
+\newcommand{\typpracy}{PROJEKT Z PRZEDMIOTU PROGRAMOWANIE OBIEKTOWE}
+\newcommand{\miasto}{Rzeszów}
+\newcommand{\rok}{2026}
+
+\begin{document}
+
+% *************** Strony tytułowe i spis treści ***************
+\input{front.tex}
+
+% *************** Część główna pracy ***************
+\input{wstep.tex}
+\clearpage
+\input{R1.tex}
+\clearpage
+\input{R2.tex}
+\clearpage
+\input{R3.tex}
+\clearpage
+
+% *************** Bibliografia ***************
+\addcontentsline{toc}{chapter}{Bibliografia}
+\begin{thebibliography}{9}
+
+\bibitem{wsiiz-lab2} Materiały dydaktyczne do laboratoriów z przedmiotu \textit{Programowanie Obiektowe} w języku C\# -- Laboratorium \#2: Definiowanie klas i obiektów, WSIiZ, Rzeszów 2026.
+\bibitem{wsiiz-lab3} Materiały dydaktyczne do laboratoriów z przedmiotu \textit{Programowanie Obiektowe} w języku C\# -- Laboratorium \#3: Składniki klasy, WSIiZ, Rzeszów 2026.
+\bibitem{wsiiz-lab4} Materiały dydaktyczne do laboratoriów z przedmiotu \textit{Programowanie Obiektowe} w języku C\# -- Laboratorium \#4: Dziedziczenie i polimorfizm, WSIiZ, Rzeszów 2026.
+\bibitem{wsiiz-lab5} Materiały dydaktyczne do laboratoriów z przedmiotu \textit{Programowanie Obiektowe} w języku C\# -- Laboratorium \#5: Klasy abstrakcyjne i interfejsy, WSIiZ, Rzeszów 2026.
+\bibitem{wsiiz-lab6} Materiały dydaktyczne do laboratoriów z przedmiotu \textit{Programowanie Obiektowe} w języku C\# -- Laboratorium \#6: Kolekcje generyczne, WSIiZ, Rzeszów 2026.
+\bibitem{ms-csharp} Dokumentacja języka C\# i platformy .NET, Microsoft Learn (\url{https://learn.microsoft.com/dotnet/csharp/}).
+
+\end{thebibliography}
+\clearpage
+
+% *************** Zakończenie ***************
+\input{back.tex}
+
+\end{document}

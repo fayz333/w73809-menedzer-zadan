@@ -1,0 +1,69 @@
+\chapter{Analiza problemu, wymagania i projekt obiektowy}
+
+\section{Zakres i wymagania systemu}
+System został zaprojektowany dla małego zespołu realizującego zadania wytwórcze w modelu sprintowym. Głównymi wymaganiami funkcjonalnymi aplikacji są:
+\begin{enumerate}
+    \item rejestracja członków zespołu z określeniem roli (\texttt{Developer}, \texttt{Tester}, \texttt{Lider}, \texttt{Projektant}) oraz walidowanej stawki godzinowej;
+    \item tworzenie projektów i przechowywanie w nich zróżnicowanych elementów pracy (zadań zwykłych, krytycznych oraz spotkań);
+    \item obsługa łańcucha konstruktorów (w tym parsowanie priorytetu z tekstu) oraz niemutowalnych identyfikatorów (\texttt{init}) i pól tylko do odczytu (\texttt{readonly});
+    \item przypisywanie wykonawców i kontrola terminowości realizacji zadań względem daty odniesienia;
+    \item polimorficzne obliczanie szacowanego kosztu elementów pracy z uwzględnieniem mnożnika SLA dla zadań krytycznych oraz stawki wszystkich uczestników dla spotkań;
+    \item szybkie wyszukiwanie projektów i elementów za pomocą indeksera liczbowego oraz tekstowego;
+    \item bezpieczne usuwanie elementów o statusie \texttt{Anulowane}, wyliczanie statystyk czasu pracy wraz z sortowaniem rosnącym, prowadzenie wątków komentarzy i zliczanie częstości tagów.
+\end{enumerate}
+
+Wymagania niefunkcjonalne obejmują brak zewnętrznych zależności NuGet, zgodność z platformą .NET~8.0 (z włączoną obsługą typów nullowalnych \texttt{Nullable}), rozdzielenie klas na logiczne moduły oraz przejrzyste komunikaty ostrzegawcze przy próbie wprowadzenia niepoprawnych danych.
+
+\section{Architektura klas i cykl życia zadań}
+Fundamentem modelu jest abstrakcyjna klasa bazowa \texttt{Element\_Pracy}, która implementuje interfejs \texttt{I\_Raportowalny} i przechowuje wspólny identyfikator, tytuł, status, datę utworzenia oraz globalny licznik instancji. Dziedziczą po niej abstrakcyjna klasa \texttt{Zadanie\_Bazowe} (implementująca dodatkowo \texttt{I\_Przypisywalny} oraz \texttt{I\_Terminowy}) i klasa konkretna \texttt{Spotkanie\_Projektowe}. Na poziomie wykonawczym z \texttt{Zadanie\_Bazowe} wyprowadzono klasy \texttt{Zadanie\_Programistyczne} oraz \texttt{Zadanie\_Krytyczne}.
+
+Relacje pomiędzy wszystkimi klasami i interfejsami przedstawia rysunek~\ref{fig:uml}, natomiast dozwolone przejścia pomiędzy stanami typu wyliczeniowego \texttt{Status\_Zadania} ilustruje rysunek~\ref{fig:workflow}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/diagram_klas.png}
+    \caption{Diagram klas UML systemu \textit{Menedżer zadań i projektów dla małego zespołu}.}
+    \label{fig:uml}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{figures/workflow_zadan.png}
+    \caption{Cykl życia statusów elementu pracy (\texttt{Status\_Zadania}).}
+    \label{fig:workflow}
+\end{figure}
+
+\clearpage
+\section{Pokrycie zagadnień z laboratoriów \#2--\#6}
+W tabeli~\ref{tab:lab-matrix} zestawiono bezpośrednie odwzorowanie koncepcji programowania obiektowego omawianych na laboratoriach \cite{wsiiz-lab2,wsiiz-lab3,wsiiz-lab4,wsiiz-lab5,wsiiz-lab6} na konkretne elementy zaimplementowanego systemu.
+
+\begin{table}[H]
+    \centering
+    \caption{Odwzorowanie zagadnień z laboratoriów \#2--\#6 w architekturze projektu.}
+    \label{tab:lab-matrix}
+    \footnotesize
+    \begin{tabularx}{\textwidth}{@{}lLL@{}}
+        \toprule
+        \textbf{Laboratorium} & \textbf{Kluczowe zagadnienia OOP} & \textbf{Realizacja w projekcie} \\
+        \midrule
+        Lab \#2 & Klasy, konstruktory, \texttt{enum}, \texttt{static}, walidacja, parsowanie tekstu na \texttt{enum} & \texttt{Status\_Zadania}, \texttt{Priorytet\_Zadania}, \texttt{Rola\_Czlonka}, licznik \texttt{\_licznik\_elementow}, \texttt{Parsuj\_Priorytet()} \\
+        Lab \#3 & \texttt{readonly}, \texttt{init}, właściwości obliczane, łańcuch \texttt{: this(...)}, indeksery, przeciążanie metod & \texttt{Id \{init\}}, \texttt{\_data\_utworzenia}, \texttt{Pozostale\_Godziny}, konstruktory \texttt{Zadanie\_Programistyczne}, \texttt{Projekt[int]}, \texttt{Menedzer[string]}, \texttt{Zaloguj\_Czas()} \\
+        Lab \#4 & Dziedziczenie, \texttt{: base(...)}, \texttt{protected set}, polimorfizm statyczny i dynamiczny (\texttt{virtual}/\texttt{override}) & \texttt{Czlonek\_Zespolu : Osoba}, \texttt{Zadanie\_Krytyczne}, \texttt{Raporter\_Konsolowy.Wyswietl()}, pętla po \texttt{List<Element\_Pracy>} \\
+        Lab \#5 & Klasy abstrakcyjne, interfejsy, hierarchia wielopoziomowa, kolekcje interfejsów & \texttt{Element\_Pracy}, \texttt{Zadanie\_Bazowe}, \texttt{I\_Przypisywalny}, \texttt{I\_Terminowy}, \texttt{I\_Raportowalny} \\
+        Lab \#6 & \texttt{List<T>}, \texttt{Dictionary<K,V>}, \texttt{TryGetValue}, \texttt{ContainsKey}, \texttt{Sort()}, usuwanie wstecz, zagnieżdżony słownik & \texttt{Wyswietl\_Statystyki\_Czasu()}, \texttt{Usun\_Anulowane()}, \texttt{Pobierz\_Projekt()}, \texttt{Analizator\_Tagow}, \texttt{Rejestr\_Komentarzy} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Struktura modułów kodu}
+Projekt w katalogu \texttt{src/} podzielono na osiem czytelnych plików źródłowych:
+\begin{itemize}
+    \item \texttt{Enums.cs} -- typy wyliczeniowe stanu, priorytetu i ról zespołowych;
+    \item \texttt{Interfaces.cs} -- kontrakty przypisywania, terminowości i raportowania;
+    \item \texttt{Osoba.cs} -- hierarchia użytkowników i walidacja stawek godzinowych;
+    \item \texttt{ElementyPracy.cs} -- pełna hierarchia zadań oraz spotkań projektowych;
+    \item \texttt{Projekt.cs} -- agregacja elementów pracy, indekser liczbowy, statystyki i filtrowanie;
+    \item \texttt{MenedzerProjektow.cs} -- repozytorium projektów i zespołu oparte o słowniki;
+    \item \texttt{Rejestry.cs} -- wątki komentarzy, zliczanie częstości tagów i przeciążony raporter konsolowy;
+    \item \texttt{Program.cs} -- deterministyczny scenariusz weryfikujący wszystkie wymagania.
+\end{itemize}
